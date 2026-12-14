@@ -1,6 +1,7 @@
 import axios from 'axios'
 
-const API_URL = import.meta.env.VITE_API_URL || ''
+// All request paths already include /api.
+const API_URL = (import.meta.env.VITE_API_URL || '').trim().replace(/\/+$/, '').replace(/\/api$/, '')
 
 // Export so components can build full image URLs
 export const getImageUrl = (path) => {

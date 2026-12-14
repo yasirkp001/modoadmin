@@ -1,3 +1,4 @@
+import { apiErrorMessage } from '../api/errors';
 import { useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import apiClient from '../api/client';
@@ -22,7 +23,12 @@ export default function Login() {
       });
 
       // Extract token from response
-      const token = response.data.token;
+      const token = response.data?.token;
+      if (typeof token !== 'string' || !token.trim()) {
+        setError('Invalid sign-in response. Check the backend URL and API routing.');
+        setLoading(false);
+        return;
+      }
 
       // Store token in localStorage
       localStorage.setItem('adminToken', token);
@@ -30,9 +36,11 @@ export default function Login() {
       // Navigate to dashboard
       navigate(location.state?.from || '/dashboard', { replace: true });
     } catch (err) {
-      // Handle error
-      const errorMessage = err.response?.data?.error || err.response?.data?.message || 'Login failed. Please try again.';
-      setError(errorMessage);
+      if (err.response?.status === 404) {
+        setError('Sign-in API not found. Check VITE_API_URL and the /api/auth/login route.');
+      } else {
+        setError(apiErrorMessage(err, 'Login failed. Please try again.'));
+      }
       setLoading(false);
     }
   };
@@ -50,7 +58,7 @@ export default function Login() {
             <p role="status" className="mb-5 text-sm">Login details updated. Sign in with your new details.</p>
           )}
           {error && (
-            <div className="bg-red-500/10 border border-red-500 text-red-500 px-4 py-3 rounded mb-6">
+            <div role="alert" className="bg-red-500/10 border border-red-500 text-red-500 px-4 py-3 rounded mb-6">
               {error}
             </div>
           )}

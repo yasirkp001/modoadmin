@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/:page(login|dashboard|products|collections|orders|contacts|reviews|security)", "destination": "/index.html" }
+  ]
+}

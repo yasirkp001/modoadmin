@@ -1,3 +1,4 @@
+import { apiErrorMessage } from '../api/errors'
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import apiClient from '../api/client'
@@ -28,7 +29,7 @@ export default function CredentialsForm({ email }) {
       localStorage.removeItem('adminToken')
       navigate('/login', { replace: true, state: { credentialsChanged: true } })
     } catch (err) {
-      setError(err.response?.data?.error || 'Could not confirm the change. Please check your connection.')
+      setError(apiErrorMessage(err, 'Could not confirm the change. Please check your connection.'))
       setSaving(false)
     }
   }

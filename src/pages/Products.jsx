@@ -1,3 +1,4 @@
+import { apiErrorMessage } from '../api/errors';
 import { useState, useEffect } from 'react';
 import apiClient, { getImageUrl } from '../api/client';
 
@@ -299,7 +300,7 @@ function ProductModal({ product, onClose, onSave }) {
       onSave();
     } catch (error) {
       console.error('Error saving product:', error);
-      alert(error.response?.data?.error || error.message || 'Failed to save product');
+      alert(apiErrorMessage(error, 'Failed to save product'));
     } finally {
       setSaving(false);
     }
