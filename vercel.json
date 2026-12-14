@@ -1,5 +1,8 @@
 {
   "rewrites": [
+    { "source": "/api/:path*", "destination": "https://modo-store-api.vercel.app/api/:path*" },
+    { "source": "/images/:path*", "destination": "https://modo-store-api.vercel.app/images/:path*" },
+    { "source": "/uploads/:path*", "destination": "https://modo-store-api.vercel.app/uploads/:path*" },
     { "source": "/:page(login|dashboard|products|collections|orders|contacts|reviews|security)", "destination": "/index.html" }
   ]
 }
