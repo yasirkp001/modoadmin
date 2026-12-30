@@ -49,11 +49,9 @@ export default function Navbar() {
     try {
       await apiClient.post('/api/auth/logout')
     } catch (error) {
-      console.error('Logout error:', error.message)
-    } finally {
-      localStorage.removeItem('adminToken')
-      navigate('/login', { replace: true })
+      if (error.response?.status !== 401) return window.alert('Sign out failed. Please retry.')
     }
+    navigate('/login', { replace: true })
   }
 
   return <>

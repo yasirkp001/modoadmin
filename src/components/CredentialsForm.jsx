@@ -26,7 +26,6 @@ export default function CredentialsForm({ email }) {
         currentPassword: fields.get('currentPassword'),
         newPassword: newPassword || undefined,
       })
-      localStorage.removeItem('adminToken')
       navigate('/login', { replace: true, state: { credentialsChanged: true } })
     } catch (err) {
       setError(apiErrorMessage(err, 'Could not confirm the change. Please check your connection.'))
@@ -46,7 +45,7 @@ export default function CredentialsForm({ email }) {
           <input className={inputStyle} name="currentPassword" type="password" autoComplete="current-password" required />
         </label>
         <label>New password
-          <input className={inputStyle} name="newPassword" type="password" autoComplete="new-password" minLength={10} maxLength={128} placeholder="10–128 characters" />
+          <input className={inputStyle} name="newPassword" type="password" autoComplete="new-password" minLength={15} maxLength={128} placeholder="15–128 characters" />
         </label>
         <label>Confirm new password
           <input className={inputStyle} name="confirmPassword" type="password" autoComplete="new-password" maxLength={128} />

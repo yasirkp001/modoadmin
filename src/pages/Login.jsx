@@ -22,16 +22,8 @@ export default function Login() {
         password
       });
 
-      // Extract token from response
-      const token = response.data?.token;
-      if (typeof token !== 'string' || !token.trim()) {
-        setError('Invalid sign-in response. Check the backend URL and API routing.');
-        setLoading(false);
-        return;
-      }
-
-      // Store token in localStorage
-      localStorage.setItem('adminToken', token);
+      if (response.data?.success !== true) throw new Error('Invalid sign-in response')
+      await apiClient.get('/api/auth/verify')
 
       // Navigate to dashboard
       navigate(location.state?.from || '/dashboard', { replace: true });

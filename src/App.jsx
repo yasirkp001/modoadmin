@@ -1,3 +1,5 @@
+import { useEffect, useState } from 'react'
+import apiClient from './api/client'
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import Navbar from './components/Navbar'
 import Login from './pages/Login'
@@ -12,9 +14,19 @@ import Reviews from './pages/Reviews'
 // PrivateRoute component to protect routes requiring authentication
 function PrivateRoute({ children }) {
   const location = useLocation()
-  const adminToken = localStorage.getItem('adminToken')
-  
-  if (!adminToken) {
+  const [status, setStatus] = useState('loading')
+  useEffect(() => {
+    const controller = new AbortController()
+    apiClient.get('/api/auth/verify', { signal: controller.signal })
+      .then(({ data }) => setStatus(data?.valid ? 'active' : 'invalid'))
+      .catch(error => {
+        if (!controller.signal.aborted) setStatus(error.response?.status === 401 ? 'invalid' : 'error')
+      })
+    return () => controller.abort()
+  }, [])
+  if (status === 'loading') return <p role="status">Checking session…</p>
+  if (status === 'error') return <button onClick={() => window.location.reload()}>Unable to verify session. Retry</button>
+  if (status === 'invalid') {
     return <Navigate to="/login" state={{ from: location.pathname }} replace />
   }
   

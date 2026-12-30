@@ -12,31 +12,21 @@ export const getImageUrl = (path) => {
 
 const apiClient = axios.create({
   baseURL: API_URL,
+  withCredentials: true,
   headers: {
     'Content-Type': 'application/json',
+    'X-Modo-Admin': '1',
   },
 })
 
-// Add request interceptor to include auth token
-apiClient.interceptors.request.use(
-  (config) => {
-    const token = localStorage.getItem('adminToken')
-    if (token) {
-      config.headers.Authorization = `Bearer ${token}`
-    }
-    return config
-  },
-  (error) => {
-    return Promise.reject(error)
-  }
-)
+// Remove the legacy browser token when upgrading to HttpOnly sessions.
+localStorage.removeItem('adminToken')
 
 // Add response interceptor to handle errors
 apiClient.interceptors.response.use(
   (response) => response,
   (error) => {
     if (error.response?.status === 401 && window.location.pathname !== '/login') {
-      localStorage.removeItem('adminToken')
       window.location.href = '/login'
     }
     return Promise.reject(error)
